@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Siddhesh Tanaji Kakade | Frontend Developer Portfolio</title>
+  <meta
+    name="description"
+    content="Portfolio of Siddhesh Tanaji Kakade — Frontend Developer & B.E. IT Graduate (2025) from Mumbai University. Projects, experience, education, and certifications."
+  />
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", savedTheme);
+      document.documentElement.setAttribute("data-bs-theme", savedTheme);
+    })();
+  </script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Bootstrap 5 CSS (CDN) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  />
+
+  <!-- Bootstrap Icons (CDN) -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+  />
+
+  <!-- Custom Stylesheet (60:30:10 Color System) -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body id="top">
+  <!-- 1. Sticky Navbar -->
+  <nav class="navbar navbar-expand-lg sticky-top portfolio-navbar" aria-label="Primary navigation">
+    <div class="container">
+      <a class="navbar-brand navbar-brand-custom" href="#top" id="navbarBrand">
+        Siddhesh<span class="navbar-brand-dot">.</span>
+      </a>
+
+      <div class="d-flex align-items-center gap-2 order-lg-3">
+        <button
+          type="button"
+          class="theme-toggle-btn"
+          id="themeToggleBtn"
+          aria-label="Toggle dark and light theme"
+          title="Switch theme"
+        >
+          <i class="bi bi-sun-fill" id="themeToggleIcon"></i>
+        </button>
+
+        <button
+          class="navbar-toggler navbar-toggler-custom"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNavbarCollapse"
+          aria-controls="mainNavbarCollapse"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <i class="bi bi-list fs-5"></i>
+        </button>
+      </div>
+
+      <div class="collapse navbar-collapse order-lg-2" id="mainNavbarCollapse">
+        <ul class="navbar-nav ms-auto me-lg-3 gap-lg-1 pt-3 pt-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projects">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
+          <li class="nav-item"><a class="nav-link" href="#education">Education</a></li>
+          <li class="nav-item"><a class="nav-link" href="#certifications">Certifications</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 2. Hero (Rendered dynamically from assets/js/data.js) -->
+    <section id="about" class="hero-section">
+      <div class="container">
+        <div class="row g-4 align-items-stretch" id="heroContainer"></div>
+      </div>
+    </section>
+
+    <!-- 3. Skills (Rendered dynamically from assets/js/data.js) -->
+    <section id="skills" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Capabilities</span>
+          <h2 class="section-title">Skills &amp; Technical Stack</h2>
+          <p class="section-subtitle">
+            Structured across frontend engineering, computer science fundamentals, data/AI, workflow tools, and collaboration.
+          </p>
+        </div>
+        <div class="row g-4" id="skillsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 4. Projects (Rendered dynamically from assets/js/data.js) -->
+    <section id="projects" class="portfolio-section">
+      <div class="container">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-end justify-content-between gap-3 section-header">
+          <div>
+            <span class="section-eyebrow">Selected Work</span>
+            <h2 class="section-title">Projects</h2>
+            <p class="section-subtitle">
+              Responsive web apps, clean UI layouts, and upcoming builds engineered with HTML5, CSS3, Bootstrap 5, and Vanilla JavaScript.
+            </p>
+          </div>
+          <div class="filter-pills-bar" id="projectFilters" role="group" aria-label="Filter projects by category"></div>
+        </div>
+        <div class="row g-4" id="projectsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 5. Experience & Job Simulations (Rendered dynamically from assets/js/data.js) -->
+    <section id="experience" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Journey</span>
+          <h2 class="section-title">Experience &amp; Job Simulations</h2>
+          <p class="section-subtitle">
+            Hands-on internship experience and industry virtual job simulations. Click any proof image to inspect it in full view.
+          </p>
+        </div>
+        <div class="timeline-list" id="experienceContainer"></div>
+      </div>
+    </section>
+
+    <!-- 6. Education (Rendered dynamically from assets/js/data.js) -->
+    <section id="education" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Academics</span>
+          <h2 class="section-title">Education</h2>
+          <p class="section-subtitle">
+            Undergraduate engineering degree foundation with verifiable degree proof.
+          </p>
+        </div>
+        <div class="row g-4" id="educationContainer"></div>
+      </div>
+    </section>
+
+    <!-- 7. Certifications (Rendered dynamically from assets/js/data.js) -->
+    <section id="certifications" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Credentials</span>
+          <h2 class="section-title">Certifications</h2>
+          <p class="section-subtitle">
+            Verified learning credentials across data analytics, cloud AI, Python, and machine learning.
+          </p>
+        </div>
+        <div class="row g-4" id="certificationsContainer"></div>
+      </div>
+    </section>
+
+    <!-- 8. Contact & Footer -->
+    <section id="contact" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Get In Touch</span>
+          <h2 class="section-title">Contact</h2>
+          <p class="section-subtitle">
+            Available for frontend developer roles, internships, and collaborative web projects. Reach out directly or send a quick message.
+          </p>
+        </div>
+
+        <div class="row g-4">
+          <!-- Direct Contact Card (Populated dynamically from data.js) -->
+          <div class="col-lg-5" id="contactInfoContainer"></div>
+
+          <!-- Validated Contact Form -->
+          <div class="col-lg-7">
+            <div class="surface-card contact-card">
+              <h3 class="h5 mb-1">Send a Message</h3>
+              <p class="small text-muted-custom mb-4">
+                All fields are validated before submission. You will receive instant confirmation below.
+              </p>
+
+              <form id="contactForm" class="needs-validation" novalidate>
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="contactName" class="form-label form-label-custom">Full Name</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-custom"
+                      id="contactName"
+                      name="name"
+                      placeholder="Your name"
+                      required
+                      minlength="2"
+                    />
+                    <div class="invalid-feedback">Please enter your name (at least 2 characters).</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="contactEmail" class="form-label form-label-custom">Email Address</label>
+                    <input
+                      type="email"
+                      class="form-control form-control-custom"
+                      id="contactEmail"
+                      name="email"
+                      placeholder="you@example.com"
+                      required
+                    />
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactSubject" class="form-label form-label-custom">Subject</label>
+                    <input
+                      type="text"
+                      class="form-control form-control-custom"
+                      id="contactSubject"
+                      name="subject"
+                      placeholder="Opportunity, project inquiry, or feedback"
+                      required
+                      minlength="3"
+                    />
+                    <div class="invalid-feedback">Please enter a short subject line.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="contactMessage" class="form-label form-label-custom">Message</label>
+                    <textarea
+                      class="form-control form-control-custom"
+                      id="contactMessage"
+                      name="message"
+                      rows="4"
+                      placeholder="Write your message here..."
+                      required
+                      minlength="10"
+                    ></textarea>
+                    <div class="invalid-feedback">Please enter a message (at least 10 characters).</div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 pt-1">
+                    <button type="submit" class="btn btn-accent">
+                      <i class="bi bi-send"></i>
+                      <span>Send Message</span>
+                    </button>
+                    <span class="small text-muted-custom">
+                      Prefer email? Copy address on the left.
+                    </span>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer (Populated dynamically from data.js) -->
+  <footer class="portfolio-footer">
+    <div class="container" id="footerContainer"></div>
+  </footer>
+
+  <!-- Reusable Bootstrap Image-Preview Modal -->
+  <div
+    class="modal fade"
+    id="imagePreviewModal"
+    tabindex="-1"
+    aria-labelledby="previewModalTitle"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content preview-modal-content">
+        <div class="modal-header preview-modal-header">
+          <div>
+            <h5 class="modal-title mb-0" id="previewModalTitle">Preview</h5>
+            <div class="small text-muted-custom" id="previewModalSubtitle"></div>
+          </div>
+          <button
+            type="button"
+            class="btn-close"
+            data-bs-dismiss="modal"
+            aria-label="Close preview"
+          ></button>
+        </div>
+
+        <div class="modal-body preview-modal-body" id="previewModalBody">
+          <img
+            src=""
+            alt="Full size preview"
+            class="preview-modal-img"
+            id="previewModalImg"
+          />
+          <div id="previewModalFallback" class="d-none w-100"></div>
+        </div>
+
+        <div class="modal-footer preview-modal-footer justify-content-between">
+          <span class="small text-muted-custom">Press Esc or click outside to close.</span>
+          <div class="d-flex gap-2">
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-accent btn-sm-custom d-none"
+              id="previewModalExternalBtn"
+            >
+              <i class="bi bi-box-arrow-up-right"></i>
+              <span id="previewModalExternalLabel">Open Link</span>
+            </a>
+            <button type="button" class="btn btn-surface btn-sm-custom" data-bs-dismiss="modal">
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1090">
+    <div
+      id="actionToast"
+      class="toast portfolio-toast align-items-center"
+      role="status"
+      aria-live="polite"
+      aria-atomic="true"
+    >
+      <div class="d-flex align-items-center px-3 py-2">
+        <i class="bi bi-check-circle-fill text-accent fs-5 me-2" id="toastIcon"></i>
+        <div class="toast-body p-0 pe-2 small fw-medium" id="toastMessage">
+          Done!
+        </div>
+        <button
+          type="button"
+          class="btn-close ms-auto"
+          data-bs-dismiss="toast"
+          aria-label="Close notification"
+        ></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle (CDN) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Data Store (Must load before main.js) -->
+  <script src="assets/js/data.js"></script>
+
+  <!-- Dynamic Renderer & Interactions -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
