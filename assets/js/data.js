@@ -165,7 +165,7 @@ const portfolioData = {
       status: "Live",
       tech: ["HTML", "CSS", "Bootstrap 5", "JavaScript"],
       repo: "https://github.com/Siddhesh2809/Portfolio",
-      live: "ttps://siddhesh2809.github.io/Portfolio/",
+      live: "https://siddhesh2809.github.io/Portfolio/",
       image: "assets/img/projects/portfolio.png", // Replace when screenshot is ready
       description:
         "Data-driven personal portfolio built with Bootstrap 5 and Vanilla JS (placeholder repo link to be added later)."
